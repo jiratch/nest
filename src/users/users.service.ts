@@ -21,19 +21,20 @@ export class UsersService {
 
 
 
-  findAll() {
-    return `This action returns all users`;
+  async findAll() {
+    return await this.userModel.find().exec();
   }
 
-  findOne(id: number) {
-    return `This action returns a #${id} user`;
+  async findOne(id: number) {
+    return await this.userModel.findById(id).exec();
+  
   }
 
-  update(id: number, updateUserDto: UpdateUserDto) {
-    return `This action updates a #${id} user.  new name: ${updateUserDto.name}, new email: ${updateUserDto.email}`;
+  async update(id: number, updateUserDto: UpdateUserDto) {
+    return await this.userModel.findByIdAndUpdate(id, updateUserDto, { new: true }).exec();
   }
 
-  remove(id: number) {
-    return `This action removes a #${id} user`;
+  async remove(id: number) {
+    return await this.userModel.deleteOne({ id: id }).exec();
   }
 }

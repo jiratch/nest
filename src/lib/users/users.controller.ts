@@ -4,6 +4,7 @@ import { UpdateUserDto } from './dto/update-user.dto.js';
 import { RegisterDTO } from './dto/register.dto.js';
 import { AuthGuard } from '@nestjs/passport';
 import type { Request as ExpressRequest } from 'express';
+import { Throttle, ThrottlerGuard } from '@nestjs/throttler';
 
 type AuthenticatedRequest = ExpressRequest & {
   user: {
@@ -22,7 +23,9 @@ export class UsersController {
     return this.usersService.create(registerDto);
   }
 
-  @UseGuards(AuthGuard('jwt'))
+
+  @Throttle({ default: { limit: 3, ttl: 10000 } })
+  @UseGuards(AuthGuard('jwt'), ThrottlerGuard)
   @Get('/profile')
   getProfile(@Request() req: AuthenticatedRequest) {
   const user = this.usersService.findByEmail(req.user.email);

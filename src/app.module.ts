@@ -7,8 +7,11 @@ import { ConfigModule } from '@nestjs/config';
 import { MongooseModule } from '@nestjs/mongoose';
 import { UsersModule } from './lib/users/users.module.js';
 
+
+
 @Module({
   imports: [
+ 
      // เพิ่มไว้สำหรับการอ่าน config ผ่าน .env
     ConfigModule.forRoot({
       isGlobal: true,
@@ -22,6 +25,8 @@ import { UsersModule } from './lib/users/users.module.js';
     }),
     UsersModule, AuthModule],
   controllers: [AppController],
-  providers: [AppService],
+  providers: [AppService , 
+
+],
 })
 export class AppModule {}

@@ -37,7 +37,7 @@ describe("AuthService", () => {
 
     const user = mock<UserDocument>();
     const hashedPassword = await bcrypt.hash(password, 10);
-    
+
     user.email = email;
     user.password = hashedPassword;
 
@@ -54,7 +54,7 @@ describe("AuthService", () => {
     usersServiceMock.findByEmail.mockResolvedValue(user);
     user.toObject.mockReturnValue(userObject);
 
-    let result = await authService.validateUser(email, password);
+    const result = await authService.validateUser(email, password);
 
     expect(result).toBeDefined();
     expect(result).not.toBeNull();
@@ -62,5 +62,36 @@ describe("AuthService", () => {
 
     const isMatch = await bcrypt.compare(password, user.password);
     expect(isMatch).toBe(true);
+  });
+
+  it("should validate user with incorrect credentials", async () => {
+    const email = "belt@gmail.com";
+    const wrongPassword = "wrongPassword";
+
+    const user = mock<UserDocument>();
+    const hashedPassword = await bcrypt.hash("password", 10);
+
+    user.email = email;
+    user.password = hashedPassword;
+
+    const userObject = {
+      _id: new Types.ObjectId(),
+      __v: 0,
+      email,
+      password: hashedPassword,
+      name: "Belt",
+      tel: "",
+      googleId: "",
+    };
+
+    usersServiceMock.findByEmail.mockResolvedValue(user);
+    user.toObject.mockReturnValue(userObject);
+
+    const result = await authService.validateUser(email, wrongPassword);
+
+    expect(result).toBeNull();
+
+    const isMatch = await bcrypt.compare(wrongPassword, user.password);
+    expect(isMatch).toBe(false);
   });
 });

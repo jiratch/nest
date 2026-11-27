@@ -6,9 +6,16 @@ describe('AuthController', () => {
   let controller: AuthController;
 
   beforeEach(async () => {
+    const authServiceMock = {
+  login: vi.fn(),
+};
+
     const module: TestingModule = await Test.createTestingModule({
+      imports: [
+       
+      ],
       controllers: [AuthController],
-      providers: [AuthService],
+      providers: [{ provide: AuthService, useValue: authServiceMock }],
     }).compile();
 
     controller = module.get<AuthController>(AuthController);

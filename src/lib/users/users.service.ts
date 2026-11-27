@@ -1,22 +1,22 @@
-import { Injectable } from '@nestjs/common';
-import { UpdateUserDto } from './dto/update-user.dto.js';
-import { RegisterDTO } from './dto/register.dto.js';
-import { InjectModel } from '@nestjs/mongoose';
-import { User, UserDocument } from './schemas/user.schema.js';
-import { Model } from 'mongoose';
+import { Injectable } from "@nestjs/common";
+import { UpdateUserDto } from "./dto/update-user.dto.js";
+import { RegisterDTO } from "./dto/register.dto.js";
+import { InjectModel } from "@nestjs/mongoose";
+import { User, UserDocument } from "./schemas/user.schema.js";
+import { Model } from "mongoose";
 
 @Injectable()
 export class UsersService {
+  constructor(
+    @InjectModel(User.name) private readonly userModel: Model<UserDocument>,
+  ) {}
 
-  constructor(@InjectModel(User.name) private readonly userModel: Model<UserDocument> ) {}
-
-   async create(registerDTO: RegisterDTO): Promise<User> {
-    const newUser = new this.userModel(registerDTO);
-    return await newUser.save();
+  async create(registerDTO: RegisterDTO): Promise<User> {
+    return this.userModel.create(registerDTO);
   }
 
   async findByEmail(email: string): Promise<UserDocument | null> {
-    return  this.userModel.findOne({ email }).exec();
+    return this.userModel.findOne({ email }).exec();
   }
 
   async findAll() {
@@ -25,11 +25,12 @@ export class UsersService {
 
   async findOne(id: string) {
     return await this.userModel.findById(id).exec();
-  
   }
 
   async update(id: string, updateUserDto: UpdateUserDto) {
-    return await this.userModel.findByIdAndUpdate(id, updateUserDto, { new: true }).exec();
+    return await this.userModel
+      .findByIdAndUpdate(id, updateUserDto, { new: true })
+      .exec();
   }
 
   async remove(id: string) {

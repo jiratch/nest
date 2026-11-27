@@ -26,7 +26,7 @@ export class AuthController {
   // เพิ่มส่วนที่เกี่ยวกับ google
   @Get('google')
   @UseGuards(GoogleAuthGuard)
-  async googleAuth(@Request() req: ExpressRequest) {
+  async googleAuth() {
     // Initiates the Google OAuth process
   }
 

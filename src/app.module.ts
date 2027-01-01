@@ -1,11 +1,12 @@
 import { Module } from '@nestjs/common';
-import { AppController } from './app.controller.js';
-import { AppService } from './app.service.js';
+
 import { AuthModule } from './lib/auth/auth.module.js';
 import { ConfigModule } from '@nestjs/config';
 
 import { MongooseModule } from '@nestjs/mongoose';
 import { UsersModule } from './lib/users/users.module.js';
+import { AppController } from './app/app.controller.js';
+import { AppService } from './app/app.service.js';
 
 
 

@@ -8,6 +8,9 @@ import { mysqlConfig } from '../config/mysql.config.js';
 import supabaseConfig from '../config/supabase.config.js';
 import { envValidationSchema } from '../config/env.validation.js';
 import { SupabaseModule } from '../supabase/supabase.module.js';
+import { AuthModule } from '../lib/auth/auth.module.js';
+import { ProductsModule } from '../products/products.module.js';
+import { MongooseModule } from '@nestjs/mongoose';
 
 @Module({
   imports: [
@@ -21,6 +24,12 @@ import { SupabaseModule } from '../supabase/supabase.module.js';
       validationSchema: envValidationSchema,
     }),
     SupabaseModule,
+    UsersModule, AuthModule, ProductsModule,
+    MongooseModule.forRoot(`mongodb://localhost:27017`, {
+      user: 'root',
+      pass: 'example',
+      dbName: 'beltmongo',
+    }),
   ],
   controllers: [AppController],
   providers: [AppService],
